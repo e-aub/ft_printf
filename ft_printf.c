@@ -1,5 +1,4 @@
-#include <printf.h>
-#include <ft_printf.h>
+#include "ft_printf.h"
 #include <stdlib.h>
 
 // %[flags][width][.precision][length]conversion
@@ -37,8 +36,10 @@ int ft_printf(const char *s, ...)
                 unit.conversion = UPPER_HEXA;
             }else if(*s == 'x'){
                 unit.conversion = LOWER_HEXA;
-            }else if(*s == 'c'){
-                unit.conversion = SINGLE_CHAR;
+            }else if(*s == '%'){
+                unit.conversion = PERCENT;
+            }else{
+                state = Flag;
             }
         }else if(state == Precision){
             int j = 0;
@@ -101,29 +102,27 @@ int ft_printf(const char *s, ...)
         {
             if (*s == '%')
             {
-                state = Percentage;
-            }
-        }
-        else if (state == Percentage)
-        {
-            if (*s == '%')
-            {
-                unit.conversion = Percentage;
-                state = Litteral;
-            }
-            else
-            {
-                state = Flag;
+                state = Conversion;
             }
         }
 
-        // if(*s == '%'){
-        //     if(state == Percentage){
-        //         unit.conversion = Percentage;
-        //     }else{
-        //         state = Percentage;
-        //     }
-        // }else if()
         s++;
     }
+
+    printf("left_align: %d\nzero_pad: %d\nalt_form: %d\nshow_sign: %d\nspace: %d\nwidth: %d\nprecision: %d\nconversion: %d\n",
+    unit.left_align, unit.zero_pad, unit.alt_form, unit.show_sign, unit.space, unit.width, unit.precision, unit.conversion);
 }
+
+// typedef struct s_unit
+// {
+//     int left_align;
+//     int zero_pad;
+//     int alt_form;
+//     int show_sign;
+//     int space;
+
+//     int width;
+//     int precision;
+
+//     enum Conversion conversion;
+// }  

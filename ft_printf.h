@@ -2,6 +2,8 @@
 
 #define PRINT_F
 
+#include <stdio.h>
+
 enum Conversion {
     SINGLE_CHAR,
     STRING,
@@ -41,7 +43,6 @@ typedef struct s_unit
 
 enum State{
     Litteral,
-    Percentage,
     Flag,
     Width,
     Precision,
