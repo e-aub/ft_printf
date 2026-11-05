@@ -1,6 +1,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+// %[flags][width][.precision][length]conversion
+
 void print(int n, ...){
     va_list args;
     va_start(args, n);
@@ -10,7 +12,7 @@ void print(int n, ...){
 
     va_end(args);
 
-    printf("%d, %d\n", a, b);
+    printf("%.3d, %d\n", a, b);
 
 }
 
