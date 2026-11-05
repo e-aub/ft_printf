@@ -5,7 +5,7 @@
 
 int main(){
     
-    ft_printf("%i54.3c");
+    ft_printf("ABC%-54.3c");
 }
 
 
