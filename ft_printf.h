@@ -3,6 +3,8 @@
 #define PRINT_F
 
 #include <stdio.h>
+#include <limits.h>
+#include <unistd.h>
 
 enum Conversion {
     SINGLE_CHAR,
@@ -45,10 +47,11 @@ enum State{
     Litteral,
     Flag,
     Width,
-    Precision,
     Conversion
 };
 
+int	ft_atoi(const char **s);
 int ft_printf(const char *, ...);
+
 
 #endif
