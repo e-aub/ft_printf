@@ -10,7 +10,7 @@ int	ft_atoi(const char **s)
 		// printf("**s: %c\n", **s);
 
         if (res > ((INT_MAX) - (**s - 48)) / 10){
-            return -1;
+            return NUM_ERROR;
         }else
 		{
 			res = (res * 10) + (**s - 48);

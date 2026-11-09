@@ -5,8 +5,10 @@
 #include <stdio.h>
 #include <limits.h>
 #include <unistd.h>
+#include <stdarg.h>
 
 enum Conversion {
+    CONV_UNDEFINED,
     SINGLE_CHAR,
     STRING,
     POINTER,
@@ -18,6 +20,20 @@ enum Conversion {
     PERCENT
 };
 
+enum num_state{
+    NUM_UNDEFINED = -2,
+    NUM_ERROR = -1
+};
+
+enum BOOLEAN{
+    TRUE = 1,
+    FALSE = 0
+};
+
+enum WRITE_ERR{
+    WRITE_ERR = -1
+};
+
 enum Flag{
     LEFT_ALIGN,
     ZERO_PADD,
@@ -25,6 +41,8 @@ enum Flag{
     SHOW_SIGN,
     SPACE,
 };
+
+
 
 
 typedef struct s_unit

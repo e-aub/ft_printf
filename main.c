@@ -5,9 +5,10 @@
 // %[flags][width][.precision][length]conversion
 
 int main(){
-    int res = ft_printf("%%\n", "a");
-
+    int res = ft_printf("%s\n", "abcd");
     printf("written: %d\n", res);
+    // printf("%-10.3s\n", "abcde");
+
     // ft_printf("ABC%54.sEFG %-1.1d");
     // printf("%d\n", ft_printf("%d\n", 1));
     // const char *s = "541";
