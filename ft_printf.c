@@ -5,7 +5,7 @@ static void init_unit(t_unit *unit)
     unit->alt_form = 0;
     unit->conversion = -1;
     unit->left_align = 0;
-    unit->precision = -1;
+    unit->precision = -2;
     unit->show_sign = 0;
     unit->space = 0;
     unit->width = -2;
@@ -31,16 +31,15 @@ static void parse_flags(const char **s, t_unit *unit)
 
         if (unit->left_align == 1 || unit->zero_pad == 1 || unit->show_sign == 1 || unit->space == 1 || unit->alt_form == 1)
         {
-            *s++;
+            (*s)++;
         }
     }
 }
 
 static void parse_width(const char **s, t_unit *unit)
 {
-        printf("parse_width");
-
     int width = ft_atoi(s);
+    // printf("%d\n", width);
     unit->width = width;
 }
 
@@ -48,8 +47,7 @@ static void parse_precision(const char **s, t_unit *unit)
 {
     if (**s && **s == '.')
     {
-        printf("parse_precision");
-        *s++;
+        (*s)++;
         int precision = ft_atoi(s);
         unit->precision = precision;
     }
@@ -81,44 +79,97 @@ static void parse_conversion(const char **s, t_unit *unit)
 
     if (unit->conversion != -1)
     {
-        *s++;
+        (*s)++;
     }
 }
 
-static void parse_unit(const char **s, t_unit *unit)
+static int validate_unit(t_unit *unit)
+{
+}
+
+static int parse_unit(const char **s, t_unit *unit)
 {
     init_unit(unit);
-    printf("after init");
-    while (**s)
+    parse_flags(s, unit);
+    parse_width(s, unit);
+    if (unit->width == -1)
     {
-        parse_flags(s, unit);
-        parse_width(s, unit);
-        parse_precision(s, unit);
-        parse_conversion(s, unit);
+        return 0;
+    }
+    parse_precision(s, unit);
+    if (unit->precision == -1)
+    {
+        return 0;
+    }
+    parse_conversion(s, unit);
+    if (unit->conversion == -1)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+static void print_unit(t_unit *unit, int *print_count)
+{
+    ssize_t written;
+    written = 0;
+    if (unit->conversion == PERCENT)
+    {
+        written = write(1, "%", 1);
+        if (written == -1)
+        {
+            *print_count = -1;
+            return;
+        }
+        (*print_count)++;
+    }
+    else if (unit->width > 0 && !unit->left_align)
+    {
+        int i = 0;
+        while (i < unit->width)
+        {
+            written = write(1, " ", 1);
+            if (written == -1)
+            {
+                *print_count = -1;
+                return;
+            }
+            *print_count++;
+            i++;
+        }
     }
 }
 
 int ft_printf(const char *s, ...)
 {
-    size_t written_count;
+    int written_count;
+    written_count = 0;
 
     while (*s)
     {
+
         if (*s == '%')
         {
             t_unit unit;
             s++;
-            printf("before parse_unit");
-
-            parse_unit(&s, &unit);
-            printf("left_align: %d\nzero_pad: %d\nalt_form: %d\nshow_sign: %d\nspace: %d\nwidth: %d\nprecision: %d\nconversion: %d\n",
-                   unit.left_align, unit.zero_pad, unit.alt_form, unit.show_sign, unit.space, unit.width, unit.precision, unit.conversion);
+            if (!parse_unit(&s, &unit))
+            {
+                return -1;
+            }
+            print_unit(&unit, &written_count);
+            
+            if (written_count == -1)
+            {
+                return -1;
+            }
         }
         else
         {
+            // printf("write: '%c'", *s);
             written_count += 1;
             write(1, s, 1);
             s++;
         }
     }
+    return written_count;
 }
