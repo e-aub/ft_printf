@@ -7,6 +7,12 @@
 #include <unistd.h>
 #include <stdarg.h>
 
+#define RED     "\033[0;31m"
+#define GREEN   "\033[0;32m"
+#define YELLOW  "\033[0;33m"
+#define BLUE    "\033[0;34m"
+#define RESET   "\033[0m"
+
 enum Conversion {
     CONV_UNDEFINED,
     SINGLE_CHAR,
@@ -22,7 +28,8 @@ enum Conversion {
 
 enum num_state{
     NUM_UNDEFINED = -2,
-    NUM_ERROR = -1
+    NUM_ERROR = -1,
+    DEFAULT = 0
 };
 
 enum BOOLEAN{

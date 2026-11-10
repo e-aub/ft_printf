@@ -1,25 +1,35 @@
 #include "ft_printf.h"
 
-int max_of(int a, int b){
-    if(a > b){
+int max_of(int a, int b)
+{
+    if (a > b)
+    {
         return a;
     }
     return b;
 }
 
-size_t	ft_strlen(const char *s)
+int min_of(int a, int b)
 {
-	size_t	length;
-
-	length = 0;
-	while (*s)
-	{
-		s++;
-		length++;
-	}
-	return (length);
+    if (a < b)
+    {
+        return a;
+    }
+    return b;
 }
 
+size_t ft_strlen(const char *s)
+{
+    size_t length;
+
+    length = 0;
+    while (*s)
+    {
+        s++;
+        length++;
+    }
+    return (length);
+}
 
 static void init_unit(t_unit *unit)
 {
@@ -69,6 +79,11 @@ static void parse_precision(const char **s, t_unit *unit)
     {
         (*s)++;
         int precision = ft_atoi(s);
+
+        if (precision == NUM_UNDEFINED)
+        {
+            precision = DEFAULT;
+        }
         unit->precision = precision;
     }
 }
@@ -97,7 +112,7 @@ static void parse_conversion(const char **s, t_unit *unit)
             unit->conversion = PERCENT;
     }
 
-    if (unit->conversion != -1)
+    if (unit->conversion != CONV_UNDEFINED)
     {
         (*s)++;
     }
@@ -137,12 +152,12 @@ void pad_with(int *print_count, int count, char with)
     while (i < count)
     {
         written = write(1, &with, 1);
-        if (written == -1)
+        if (written == WRITE_ERR)
         {
-            *print_count = -1;
+            (*print_count) = WRITE_ERR;
             return;
         }
-        *print_count++;
+        (*print_count)++;
         i++;
     }
 }
@@ -154,7 +169,7 @@ static void print_percent(int *print_count)
     written = write(1, "%", 1);
     if (written == WRITE_ERR)
     {
-        *print_count = WRITE_ERR;
+        (*print_count) = WRITE_ERR;
         return;
     }
     (*print_count)++;
@@ -171,7 +186,7 @@ void put_str_n(int *print_count, char *s, int n)
         written = write(1, &s[i], 1);
         if (written == WRITE_ERR)
         {
-            *print_count = WRITE_ERR;
+            (*print_count) = WRITE_ERR;
             return;
         }
         (*print_count)++;
@@ -188,7 +203,7 @@ void put_str(int *print_count, char *s)
         written = write(1, s, 1);
         if (written == WRITE_ERR)
         {
-            *print_count = WRITE_ERR;
+            (*print_count) = WRITE_ERR;
             return;
         }
         (*print_count)++;
@@ -200,32 +215,89 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
 {
     char *s;
     s = va_arg(*list, char *);
-    int max;
+    if (!s)
+    {
+        s = "(null)";
+    }
+
     int width;
     int length;
-    max = unit->precision;
     width = unit->width;
-    length = max_of(ft_strlen(s), max);
-
-
-    if (width != NUM_UNDEFINED && !unit->left_align){
-        int count = width - length;
-        pad_with(print_count, count, ' ');
+    length = ft_strlen(s);
+    int padding;
+    padding = 0;
+    if (unit->precision != NUM_UNDEFINED)
+    {
+        length = min_of(length, unit->precision);
+        // printf(GREEN "precision: %d\n" RESET, unit->precision);
     }
 
+    // printf(GREEN "length: %d\n" RESET, length);
 
-    if (max != NUM_UNDEFINED)
+    if (width > 0 && width > length)
     {
-        put_str_n(print_count, s, max);
+        padding = width - length;
     }
-    else
+
+    if (!unit->left_align)
     {
-        put_str(print_count, s);
+        pad_with(print_count, padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
+    }
+
+    put_str_n(print_count, s, length);
+    if ((*print_count) == WRITE_ERR)
+        return;
+
+    if (unit->left_align)
+    {
+        pad_with(print_count, padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
+    }
+}
+static void print_char(int *print_count, t_unit *unit, va_list *list)
+{
+    char c;
+    c = va_arg(*list, int);
+
+    int width;
+    int length;
+    width = unit->width;
+    length = 1;
+    int padding;
+    padding = 0;
+  
+    if (width > 0 && width > length)
+    {
+        padding = width - length;
+    }
+
+    if (!unit->left_align)
+    {
+        pad_with(print_count, padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
+    }
+
+    char *s = &c;
+    if ((write(1, s, 1) == WRITE_ERR)){
+        (*print_count) = WRITE_ERR;
+        return;
+    }
+    (*print_count)++;
+
+    if (unit->left_align)
+    {
+        pad_with(print_count, padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
     }
 }
 
 static void print_unit(t_unit *unit, int *print_count, va_list *list)
-{   
+{
     if (unit->conversion == PERCENT)
     {
         print_percent(print_count);
@@ -233,6 +305,8 @@ static void print_unit(t_unit *unit, int *print_count, va_list *list)
     else if (unit->conversion == STRING)
     {
         print_string(print_count, unit, list);
+    }else if(unit->conversion == SINGLE_CHAR){
+        print_char(print_count, unit, list);
     }
 }
 
@@ -257,16 +331,17 @@ int ft_printf(const char *s, ...)
             }
             print_unit(&unit, &written_count, &list);
 
-            if (written_count == -1)
-            {
-                return -1;
-            }
+            if (written_count == WRITE_ERR)
+                return WRITE_ERR;
         }
         else
         {
             // printf("write: '%c'", *s);
+            if (write(1, s, 1) == WRITE_ERR)
+            {
+                return WRITE_ERR;
+            }
             written_count += 1;
-            write(1, s, 1);
             s++;
         }
     }

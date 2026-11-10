@@ -5,15 +5,16 @@
 
 int main()
 {
-    // {
-    //     int res = ft_printf("%.6s\n", "abcd");
-    //     printf("ft_written: %d\n", res);
-    // }
-
     {
-        int res = printf("%5.3s\n", "abcde");
+        int res = printf("%4.c\n", 'a');
 
         printf("written: %d\n", res);
+    }
+
+    {
+        int res = ft_printf("%4.c\n", 'a');
+
+        printf("ft_written: %d\n", res);
     }
     // printf("%-10.3s\n", "abcde");
 
