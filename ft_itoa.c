@@ -1,6 +1,6 @@
 #include "ft_printf.h"
 
-static size_t calculate_size(unsigned int n)
+size_t int_len(int n)
 {
     size_t size;
 
@@ -12,10 +12,10 @@ static size_t calculate_size(unsigned int n)
         n /= 10;
         size++;
     }
-    return (size + 1);
+    return (size);
 }
 
-static void convert(long l_n, char *res, size_t i)
+void convert(long l_n, char *res, size_t i)
 {
     if (l_n < 0)
     {
@@ -34,7 +34,7 @@ static void convert(long l_n, char *res, size_t i)
     }
 }
 
-static void put_nbr(int *print_count, unsigned int u_n)
+void put_nbr(int *print_count, unsigned int u_n)
 {
     char c;
 

@@ -141,7 +141,7 @@ static int parse_unit(const char **s, t_unit *unit)
     return TRUE;
 }
 
-void pad_with(int *print_count, int count, char with)
+void pad(int *print_count, int count, char with)
 {
     int i = 0;
     ssize_t written;
@@ -238,7 +238,7 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
 
     if (!unit->left_align)
     {
-        pad_with(print_count, padding, ' ');
+        pad(print_count, padding, ' ');
         if ((*print_count) == WRITE_ERR)
             return;
     }
@@ -249,7 +249,7 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
 
     if (unit->left_align)
     {
-        pad_with(print_count, padding, ' ');
+        pad(print_count, padding, ' ');
         if ((*print_count) == WRITE_ERR)
             return;
     }
@@ -273,7 +273,7 @@ static void print_char(int *print_count, t_unit *unit, va_list *list)
 
     if (!unit->left_align)
     {
-        pad_with(print_count, padding, ' ');
+        pad(print_count, padding, ' ');
         if ((*print_count) == WRITE_ERR)
             return;
     }
@@ -288,7 +288,84 @@ static void print_char(int *print_count, t_unit *unit, va_list *list)
 
     if (unit->left_align)
     {
-        pad_with(print_count, padding, ' ');
+        pad(print_count, padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
+    }
+}
+
+static void print_int(int *print_count, t_unit *unit, va_list *list)
+{
+    int n;
+    enum Sign sign = POSITIVE;
+    size_t length;
+    int zero_padding = 0;
+    int space_padding = 0;
+
+
+    n = va_arg(*list, int);
+    unsigned int u_n = n;
+
+    if (n < 0)
+    {
+        u_n = -n;
+        sign = NEGATIVE;
+    }
+
+    length = int_len(n);
+
+    if (unit->show_sign && sign == POSITIVE)
+    {
+        length++;
+    }
+
+    if (unit->precision == NUM_UNDEFINED)
+    {
+        
+        if (unit->width > length)
+        {
+            if(unit->zero_pad){
+                zero_padding = unit->width - length;
+            }else{
+
+                space_padding = unit->width - length;
+            }
+        }
+    }
+    else
+    {
+        
+
+        if(unit->width > unit->precision){
+            space_padding = unit->width - unit->precision;
+            zero_padding = unit->width - length - space_padding;
+            printf("length: %d\npadding: %d\nprecision: %d\nzero_padding: %d\n", length, unit->precision, unit->width, zero_padding);
+
+        }else{
+            if(unit->precision > length){
+                zero_padding = unit->precision - length;
+            }else{
+                length = unit->precision;
+            }
+        }
+    }
+
+    if (!unit->left_align)
+    {
+        pad(print_count, space_padding, ' ');
+        if ((*print_count) == WRITE_ERR)
+            return;
+        
+        pad(print_count, zero_padding, '0');
+        if ((*print_count) == WRITE_ERR)
+            return;
+    }
+
+    put_nbr(print_count, u_n);
+
+    if (unit->left_align)
+    {
+        pad(print_count, space_padding, ' ');
         if ((*print_count) == WRITE_ERR)
             return;
     }
@@ -307,6 +384,10 @@ static void print_unit(t_unit *unit, int *print_count, va_list *list)
     else if (unit->conversion == SINGLE_CHAR)
     {
         print_char(print_count, unit, list);
+    }
+    else if (unit->conversion == DECIMAL)
+    {
+        print_int(print_count, unit, list);
     }
 }
 

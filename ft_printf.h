@@ -49,6 +49,11 @@ enum Flag{
     SPACE,
 };
 
+enum Sign{
+    POSITIVE = 1,
+    NEGATIVE = -1
+};
+
 
 
 
@@ -74,8 +79,9 @@ enum State{
     Width,
     Conversion
 };
-
+size_t int_len(int n);
 int	ft_atoi(const char **s);
+void put_nbr(int *print_count, unsigned int u_n);
 int ft_printf(const char *, ...);
 
 
