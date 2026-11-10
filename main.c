@@ -16,14 +16,16 @@ int main()
     //     ft_printf("A%cB\n", '\0');
     // }
 
+    char *s = "|%-04d|\n";
+    int n = 1;
     {
-        int res = printf("%3.4d\n", 1);
+        int res = printf(s, n);
 
         printf("written: %d\n", res);
     }
 
     {
-        int res = ft_printf("%3.4d\n", 1);
+        int res = ft_printf(s, n);
 
         printf("ft_written: %d\n", res);
     }

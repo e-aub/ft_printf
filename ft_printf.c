@@ -324,10 +324,9 @@ static void print_int(int *print_count, t_unit *unit, va_list *list)
         
         if (unit->width > length)
         {
-            if(unit->zero_pad){
+            if(unit->zero_pad && !unit->left_align){
                 zero_padding = unit->width - length;
             }else{
-
                 space_padding = unit->width - length;
             }
         }
