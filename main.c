@@ -6,16 +6,21 @@
 int main()
 {
     {
-        int res = printf("%4.c\n", 'a');
 
-        printf("written: %d\n", res);
+        ft_printf("|%c|\n", 'A');
+        ft_printf("|%5c|\n", 'A');
+        ft_printf("|%-5c|\n", 'A');
+        ft_printf("|%0c|\n", 'A');
+        ft_printf("|%.5c|\n", 'A');
+        ft_printf("|%5c|\n", '\0');
+        ft_printf("A%cB\n", '\0');
     }
 
-    {
-        int res = ft_printf("%4.c\n", 'a');
+    // {
+    //     int res = ft_printf("%4.c\n", 'a');
 
-        printf("ft_written: %d\n", res);
-    }
+    //     printf("ft_written: %d\n", res);
+    // }
     // printf("%-10.3s\n", "abcde");
 
     // ft_printf("ABC%54.sEFG %-1.1d");

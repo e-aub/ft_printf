@@ -60,10 +60,7 @@ static void parse_flags(const char **s, t_unit *unit)
         else
             return;
 
-        if (unit->left_align == 1 || unit->zero_pad == 1 || unit->show_sign == 1 || unit->space == 1 || unit->alt_form == 1)
-        {
-            (*s)++;
-        }
+        (*s)++;
     }
 }
 
@@ -268,7 +265,7 @@ static void print_char(int *print_count, t_unit *unit, va_list *list)
     length = 1;
     int padding;
     padding = 0;
-  
+
     if (width > 0 && width > length)
     {
         padding = width - length;
@@ -282,7 +279,8 @@ static void print_char(int *print_count, t_unit *unit, va_list *list)
     }
 
     char *s = &c;
-    if ((write(1, s, 1) == WRITE_ERR)){
+    if ((write(1, s, 1) == WRITE_ERR))
+    {
         (*print_count) = WRITE_ERR;
         return;
     }
@@ -305,7 +303,9 @@ static void print_unit(t_unit *unit, int *print_count, va_list *list)
     else if (unit->conversion == STRING)
     {
         print_string(print_count, unit, list);
-    }else if(unit->conversion == SINGLE_CHAR){
+    }
+    else if (unit->conversion == SINGLE_CHAR)
+    {
         print_char(print_count, unit, list);
     }
 }
@@ -332,18 +332,22 @@ int ft_printf(const char *s, ...)
             print_unit(&unit, &written_count, &list);
 
             if (written_count == WRITE_ERR)
+            {
+                va_end(list);
                 return WRITE_ERR;
+            }
         }
         else
         {
-            // printf("write: '%c'", *s);
             if (write(1, s, 1) == WRITE_ERR)
             {
+                va_end(list);
                 return WRITE_ERR;
             }
             written_count += 1;
             s++;
         }
     }
+    va_end(list);
     return written_count;
 }
