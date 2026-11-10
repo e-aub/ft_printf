@@ -1,29 +1,36 @@
 #include "ft_printf.h"
 
-//   int i = 0;
-//         while (i < unit->width)
-//         {
-//             written = write(1, " ", 1);
-//             if (written == -1)
-//             {
-//                 *print_count = -1;
-//                 return;
-//             }
-//             *print_count++;
-//             i++;
-//         }
-//     }
+int max_of(int a, int b){
+    if(a > b){
+        return a;
+    }
+    return b;
+}
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	length;
+
+	length = 0;
+	while (*s)
+	{
+		s++;
+		length++;
+	}
+	return (length);
+}
+
 
 static void init_unit(t_unit *unit)
 {
-    unit->alt_form = 0;
+    unit->alt_form = FALSE;
     unit->conversion = CONV_UNDEFINED;
-    unit->left_align = 0;
+    unit->left_align = FALSE;
     unit->precision = NUM_UNDEFINED;
-    unit->show_sign = 0;
-    unit->space = 0;
+    unit->show_sign = FALSE;
+    unit->space = FALSE;
     unit->width = NUM_UNDEFINED;
-    unit->zero_pad = 0;
+    unit->zero_pad = FALSE;
 }
 
 static void parse_flags(const char **s, t_unit *unit)
@@ -122,6 +129,24 @@ static int parse_unit(const char **s, t_unit *unit)
     return TRUE;
 }
 
+void pad_with(int *print_count, int count, char with)
+{
+    int i = 0;
+    ssize_t written;
+    written = 0;
+    while (i < count)
+    {
+        written = write(1, &with, 1);
+        if (written == -1)
+        {
+            *print_count = -1;
+            return;
+        }
+        *print_count++;
+        i++;
+    }
+}
+
 static void print_percent(int *print_count)
 {
     ssize_t written;
@@ -139,7 +164,7 @@ void put_str_n(int *print_count, char *s, int n)
 {
     int i;
     i = 0;
-    while (*s && i < n)
+    while (s[i] && i < n)
     {
         ssize_t written;
 
@@ -176,20 +201,31 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
     char *s;
     s = va_arg(*list, char *);
     int max;
+    int width;
+    int length;
     max = unit->precision;
+    width = unit->width;
+    length = max_of(ft_strlen(s), max);
 
-    if (max != NUM_ERROR && max != NUM_UNDEFINED)
+
+    if (width != NUM_UNDEFINED && !unit->left_align){
+        int count = width - length;
+        pad_with(print_count, count, ' ');
+    }
+
+
+    if (max != NUM_UNDEFINED)
     {
         put_str_n(print_count, s, max);
-    }else{
+    }
+    else
+    {
         put_str(print_count, s);
     }
 }
 
 static void print_unit(t_unit *unit, int *print_count, va_list *list)
-{
-    ssize_t written;
-    written = 0;
+{   
     if (unit->conversion == PERCENT)
     {
         print_percent(print_count);
