@@ -333,8 +333,12 @@ static void print_int(int *print_count, t_unit *unit, va_list *list)
     }
     else
     {
-        
+        // width=10
+        // n=6666   
+        // 10
+        // 6
 
+        // [..........]
         if(unit->width > unit->precision){
             space_padding = unit->width - unit->precision;
             zero_padding = unit->width - length - space_padding;
