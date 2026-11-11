@@ -16,8 +16,8 @@ int main()
     //     ft_printf("A%cB\n", '\0');
     // }
 
-    char *s = "|%10.6d|\n";
-    int n = 6666;
+    char *s = "|%.2d|\n";
+    int n = 0;
     {
         int res = printf(s, n);
 

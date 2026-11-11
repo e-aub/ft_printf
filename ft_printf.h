@@ -67,6 +67,7 @@ typedef struct s_unit
 
     int width;
     int precision;
+    size_t length;
 
     enum Conversion conversion;
 }   t_unit;
@@ -81,7 +82,7 @@ enum State{
 };
 size_t int_len(int n);
 int	ft_atoi(const char **s);
-void put_nbr(int *print_count, unsigned int u_n);
+void put_nbr(int *print_count, unsigned int u_n, enum Sign sign, t_unit *unit);
 int ft_printf(const char *, ...);
 
 

@@ -218,22 +218,21 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
     }
 
     int width;
-    int length;
     width = unit->width;
-    length = ft_strlen(s);
+    unit->length = ft_strlen(s);
     int padding;
     padding = 0;
     if (unit->precision != NUM_UNDEFINED)
     {
-        length = min_of(length, unit->precision);
+        unit->length = min_of(unit->length, unit->precision);
         // printf(GREEN "precision: %d\n" RESET, unit->precision);
     }
 
     // printf(GREEN "length: %d\n" RESET, length);
 
-    if (width > 0 && width > length)
+    if (width > 0 && width > unit->length)
     {
-        padding = width - length;
+        padding = width - unit->length;
     }
 
     if (!unit->left_align)
@@ -243,7 +242,7 @@ static void print_string(int *print_count, t_unit *unit, va_list *list)
             return;
     }
 
-    put_str_n(print_count, s, length);
+    put_str_n(print_count, s, unit->length);
     if ((*print_count) == WRITE_ERR)
         return;
 
@@ -260,15 +259,14 @@ static void print_char(int *print_count, t_unit *unit, va_list *list)
     c = va_arg(*list, int);
 
     int width;
-    int length;
     width = unit->width;
-    length = 1;
+    unit->length = 1;
     int padding;
     padding = 0;
 
-    if (width > 0 && width > length)
+    if (width > 0 && width > unit->length)
     {
-        padding = width - length;
+        padding = width - unit->length;
     }
 
     if (!unit->left_align)
@@ -298,7 +296,7 @@ static void print_int(int *print_count, t_unit *unit, va_list *list)
 {
     int n;
     enum Sign sign = POSITIVE;
-    size_t length;
+    
     int zero_padding = 0;
     int space_padding = 0;
 
@@ -312,43 +310,46 @@ static void print_int(int *print_count, t_unit *unit, va_list *list)
         sign = NEGATIVE;
     }
 
-    length = int_len(n);
+    unit->length = int_len(n);
 
     if (unit->show_sign && sign == POSITIVE)
     {
-        length++;
+        unit->length++;
     }
 
     if (unit->precision == NUM_UNDEFINED)
     {
         
-        if (unit->width > length)
+        if (unit->width > unit->length)
         {
             if(unit->zero_pad && !unit->left_align){
-                zero_padding = unit->width - length;
+                zero_padding = unit->width - unit->length;
             }else{
-                space_padding = unit->width - length;
+                space_padding = unit->width - unit->length;
             }
         }
     }
     else
     {
-        // width=10
-        // n=6666   
-        // 10
-        // 6
-
-        // [..........]
-        if(unit->width > unit->precision){
+        if(unit->width >= unit->precision){
+            if(unit->precision == 0){
+                if(n == 0){
+                    unit->length = 0;
+                }else{
+                    unit->precision = unit->length;
+                }
+            }
             space_padding = unit->width - unit->precision;
-            zero_padding = unit->width - length - space_padding;
-            printf("length: %d\npadding: %d\nprecision: %d\nzero_padding: %d\n", length, unit->precision, unit->width, zero_padding);
+            // TO CHECK
+            zero_padding = unit->precision - unit->length;
+            // printf("length: %d\npadding: %d\nprecision: %d\nzero_padding: %d\n", length, unit->precision, unit->width, zero_padding);
+            // printf("here: %d\n", unit->precision);
 
         }else{
-            if(unit->precision > length){
-                zero_padding = unit->precision - length;
+            if(unit->precision > unit->length){
+                zero_padding = unit->precision - unit->length;
             }else{
-                length = unit->precision;
+                unit->length = unit->precision;
             }
         }
     }
@@ -363,8 +364,8 @@ static void print_int(int *print_count, t_unit *unit, va_list *list)
         if ((*print_count) == WRITE_ERR)
             return;
     }
-
-    put_nbr(print_count, u_n);
+    
+    put_nbr(print_count, u_n, sign, unit);
 
     if (unit->left_align)
     {

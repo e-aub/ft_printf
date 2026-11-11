@@ -34,9 +34,13 @@ void convert(long l_n, char *res, size_t i)
     }
 }
 
-void put_nbr(int *print_count, unsigned int u_n)
+void put_nbr_printer(int *print_count, unsigned int u_n, size_t limit)
 {
     char c;
+
+    if(limit == 0){
+        return;
+    }
 
     if (u_n >= 0 && u_n <= 9)
     {
@@ -50,7 +54,7 @@ void put_nbr(int *print_count, unsigned int u_n)
     }
     else
     {
-        put_nbr(print_count, u_n / 10);
+        put_nbr_printer(print_count, u_n / 10, limit--);
         c = (u_n % 10) + 48;
         if (write(1, &c, 1) == WRITE_ERR)
         {
@@ -60,3 +64,28 @@ void put_nbr(int *print_count, unsigned int u_n)
         (*print_count)++;
     }
 }
+
+void put_nbr(int *print_count, unsigned int u_n, enum Sign sign, t_unit *unit)
+{
+    if (sign == NEGATIVE)
+    {
+        if (write(1, "-", 1) == WRITE_ERR)
+        {
+            (*print_count) = WRITE_ERR;
+            return;
+        }
+        (*print_count)++;
+    }
+    else if (unit->show_sign && sign == POSITIVE)
+    {
+        if (write(1, "+", 1) == WRITE_ERR)
+        {
+            (*print_count) = WRITE_ERR;
+            return;
+        }
+        (*print_count)++;
+    }
+
+    put_nbr_printer(print_count, u_n, unit->length);
+}
+
