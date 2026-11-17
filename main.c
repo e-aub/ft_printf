@@ -20,7 +20,7 @@ int main()
     // }
 
     char *s = "|%0.6d|\n";
-    int n = 1337;
+    int n = -1337;
     {
         int res = printf(s, n);
 

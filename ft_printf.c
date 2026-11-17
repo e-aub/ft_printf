@@ -105,20 +105,14 @@ void calculate(t_format *format, t_unit *unit)
     if (unit->precision != NUM_UNDEFINED)
     {
         if (unit->conversion == STRING)
-        {
             format->length = min_of(format->length, unit->precision);
-        }
         else if (is_numeric(unit->conversion))
         {
             if (unit->precision == 0 && strncmp(format->buf, "0", 1) == TRUE)
-            {
                 format->length = 0;
-            }
 
             if (unit->precision < format->length)
-            {
                 unit->precision = format->length;
-            }
 
             format->precision_zeroes = max_of(0, unit->precision - format->length);
         }
@@ -127,9 +121,7 @@ void calculate(t_format *format, t_unit *unit)
     int total = format->length + format->precision_zeroes + format->sign_len + format->prefix_len;
 
     if (is_numeric(unit->conversion) && unit->zero_pad && !unit->left_align && unit->precision == NUM_UNDEFINED)
-    {
         format->width_zeroes = unit->width - total;
-    }
 
     format->space_paading = unit->width - total - format->width_zeroes;
 }
