@@ -11,7 +11,7 @@ int	ft_atoi(const char **s)
 		exist = TRUE;
 		// printf("**s: %c\n", **s);
 
-        if (res > ((INT_MAX) - (**s - 48)) / 10){
+        if (res > (unsigned long)((INT_MAX) - (**s - 48)) / 10){
             return NUM_ERROR;
         }else
 		{

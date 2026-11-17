@@ -3,6 +3,9 @@
 
 // %[flags][width][.precision][length]conversion
 
+
+
+
 int main()
 {
     // {
@@ -16,8 +19,8 @@ int main()
     //     ft_printf("A%cB\n", '\0');
     // }
 
-    char *s = "|%.2d|\n";
-    int n = 0;
+    char *s = "|%0.6d|\n";
+    int n = 1337;
     {
         int res = printf(s, n);
 
@@ -29,6 +32,13 @@ int main()
 
         printf("ft_written: %d\n", res);
     }
+
+    // unsigned int a = 1234;
+    // char dest[50];
+    // int i = 0;
+    // itoatob(a, dest, &i);
+    // printf("%s\n", dest);
+    
     // printf("%-10.3s\n", "abcde");
 
     // ft_printf("ABC%54.sEFG %-1.1d");
