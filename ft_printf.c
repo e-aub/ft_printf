@@ -1,48 +1,7 @@
 #include "ft_printf.h"
 #include <string.h>
 
-void c_cpy(char c, char *s)
-{
-    if (!s)
-    {
-        return;
-    }
 
-    s[0] = c;
-    s[1] = '\0';
-}
-
-
-int max_of(int a, int b)
-{
-    if (a > b)
-    {
-        return a;
-    }
-    return b;
-}
-
-int min_of(int a, int b)
-{
-    if (a < b)
-    {
-        return a;
-    }
-    return b;
-}
-
-size_t ft_strlen(const char *s)
-{
-    size_t length;
-
-    length = 0;
-    while (*s)
-    {
-        s++;
-        length++;
-    }
-    return (length);
-}
 
 static void init_unit(t_unit *unit)
 {
@@ -223,10 +182,6 @@ static void parse_conversion(const char **s, t_unit *unit)
     }
 }
 
-// static int validate_unit(t_unit *unit)
-// {
-// }
-
 static int parse_unit(const char **s, t_unit *unit)
 {
     init_unit(unit);
@@ -318,52 +273,6 @@ void put_str(int *print_count, char *s)
     }
 }
 
-// static void print_string(int *print_count, t_unit *unit, va_list *list)
-// {
-//     char *s;
-//     s = va_arg(*list, char *);
-//     if (!s)
-//     {
-//         s = "(null)";
-//     }
-
-//     int width;
-//     int length;
-//     width = unit->width;
-//     length = ft_strlen(s);
-//     int padding;
-//     padding = 0;
-//     if (unit->precision != NUM_UNDEFINED)
-//     {
-//         length = min_of(length, unit->precision);
-//         // printf(GREEN "precision: %d\n" RESET, unit->precision);
-//     }
-
-//     // printf(GREEN "length: %d\n" RESET, length);
-
-//     if (width > 0 && width > length)
-//     {
-//         padding = width - length;
-//     }
-
-//     if (!unit->left_align)
-//     {
-//         pad(print_count, padding, ' ');
-//         if ((*print_count) == WRITE_ERR)
-//             return;
-//     }
-
-//     put_str_n(print_count, s, length);
-//     if ((*print_count) == WRITE_ERR)
-//         return;
-
-//     if (unit->left_align)
-//     {
-//         pad(print_count, padding, ' ');
-//         if ((*print_count) == WRITE_ERR)
-//             return;
-//     }
-// }
 
 int print_sign_and_prefix(int *print_count, t_unit *unit, t_format *format){
     char *sign = NULL;
@@ -435,112 +344,6 @@ int print(int *print_count, t_unit *unit, t_format *format)
     }
     return 0;
 }
-// static void print_char(int *print_count, t_unit *unit, va_list *list)
-// {
-//     char c;
-//     c = va_arg(*list, int);
-//     // t_format format;
-
-//     format.length = 1;
-//     format.space_paading = unit->width - format.length;
-//     format.value = &c;
-
-//     print(print_count, unit, &format);
-// }
-
-// static void print_int(int *print_count, t_unit *unit, va_list *list)
-// {
-//     int n;
-//     enum Sign sign = POSITIVE;
-//     int length;
-//     int zero_padding = 0;
-//     int space_padding = 0;
-
-//     n = va_arg(*list, int);
-//     unsigned int u_n = n;
-
-//     if (n < 0)
-//     {
-//         u_n = -n;
-//         sign = NEGATIVE;
-//     }
-
-//     length = int_len(n);
-
-//     if (unit->show_sign && sign == POSITIVE)
-//     {
-//         length++;
-//     }
-
-//     if (unit->precision == NUM_UNDEFINED)
-//     {
-
-//         if (unit->width > length)
-//         {
-//             if (unit->zero_pad && !unit->left_align)
-//             {
-//                 zero_padding = unit->width - length;
-//             }
-//             else
-//             {
-//                 space_padding = unit->width - length;
-//             }
-//         }
-//     }
-//     else
-//     {
-//         if (unit->width >= unit->precision)
-//         {
-//             if (unit->precision == 0)
-//             {
-//                 if (n == 0)
-//                 {
-//                     length = 0;
-//                 }
-//                 else
-//                 {
-//                     unit->precision = length;
-//                 }
-//             }
-//             space_padding = unit->width - unit->precision;
-//             // TO CHECK
-//             zero_padding = unit->precision - length;
-//             // printf("length: %d\npadding: %d\nprecision: %d\nzero_padding: %d\n", length, unit->precision, unit->width, zero_padding);
-//             // printf("here: %d\n", unit->precision);
-//         }
-//         else
-//         {
-//             if (unit->precision > length)
-//             {
-//                 zero_padding = unit->precision - length;
-//             }
-//             else
-//             {
-//                 length = unit->precision;
-//             }
-//         }
-//     }
-
-//     if (!unit->left_align)
-//     {
-//         pad(print_count, space_padding, ' ');
-//         if ((*print_count) == WRITE_ERR)
-//             return;
-
-//         pad(print_count, zero_padding, '0');
-//         if ((*print_count) == WRITE_ERR)
-//             return;
-//     }
-
-//     put_nbr(print_count, u_n, sign, unit);
-
-//     if (unit->left_align)
-//     {
-//         pad(print_count, space_padding, ' ');
-//         if ((*print_count) == WRITE_ERR)
-//             return;
-//     }
-// }
 
 static void print_unit(t_unit *unit, int *print_count, va_list *list)
 {
@@ -549,22 +352,6 @@ static void print_unit(t_unit *unit, int *print_count, va_list *list)
     init_format(&format, unit, list);
     
     print(print_count, unit, &format);
-    // if (unit->conversion == PERCENT)
-    // {
-    //     print_percent(print_count);
-    // }
-    // else if (unit->conversion == STRING)
-    // {
-    //     print_string(print_count, unit, list);
-    // }
-    // else if (unit->conversion == SINGLE_CHAR)
-    // {
-    //     print_char(print_count, unit, list);
-    // }
-    // else if (unit->conversion == DECIMAL)
-    // {
-    //     print_int(print_count, unit, list);
-    // }
 }
 
 int ft_printf(const char *s, ...)

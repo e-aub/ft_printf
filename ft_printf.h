@@ -97,10 +97,14 @@ enum State
     Width,
     Conversion
 };
-size_t int_len(int n);
+
 int ft_atoi(const char **s);
-void put_nbr(int *print_count, unsigned int u_n, enum Sign sign, t_unit *unit);
 int ft_printf(const char *, ...);
 void itoatob(unsigned int u_n, char dest[50], int *i);
+void c_cpy(char c, char *s);
+int max_of(int a, int b);
+int min_of(int a, int b);
+size_t ft_strlen(const char *s);
+
 
 #endif
