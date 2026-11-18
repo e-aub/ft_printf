@@ -98,6 +98,15 @@ enum State
     Conversion
 };
 
+void parse_flags(const char **s, t_unit *unit);
+void parse_width(const char **s, t_unit *unit);
+void parse_precision(const char **s, t_unit *unit);
+void parse_conversion(const char **s, t_unit *unit);
+int parse_unit(const char **s, t_unit *unit);
+void init_unit(t_unit *unit);
+
+
+
 int ft_atoi(const char **s);
 int ft_printf(const char *, ...);
 void itoatob(unsigned int u_n, char dest[50], int *i);
@@ -105,6 +114,7 @@ void c_cpy(char c, char *s);
 int max_of(int a, int b);
 int min_of(int a, int b);
 size_t ft_strlen(const char *s);
+
 
 
 #endif
