@@ -91,10 +91,15 @@ void extract_value(t_format *format, t_unit *unit, va_list *list)
         n = va_arg(*list, int);
         unsigned int u_n = n;
         format->sign = POSITIVE;
+       
         if (n < 0)
         {
             u_n = -n;
+            format->sign_len = 1;
             format->sign = NEGATIVE;
+        }
+        if(unit->show_sign || unit->space){
+            format->sign_len = 1;
         }
         itoatob(u_n, format->buf, &format->length);
     }
@@ -102,13 +107,16 @@ void extract_value(t_format *format, t_unit *unit, va_list *list)
 
 void calculate(t_format *format, t_unit *unit)
 {
+    if(unit->conversion == PERCENT){
+        return;
+    }
     if (unit->precision != NUM_UNDEFINED)
     {
         if (unit->conversion == STRING)
             format->length = min_of(format->length, unit->precision);
         else if (is_numeric(unit->conversion))
-        {
-            if (unit->precision == 0 && strncmp(format->buf, "0", 1) == TRUE)
+        {   
+            if (unit->precision == 0 && strncmp(format->buf, "0", 1) == 0)
                 format->length = 0;
 
             if (unit->precision < format->length)
@@ -357,6 +365,31 @@ void put_str(int *print_count, char *s)
 //     }
 // }
 
+int print_sign_and_prefix(int *print_count, t_unit *unit, t_format *format){
+    char *sign = NULL;
+    if(is_numeric(unit->conversion)){
+        if(unit->show_sign){
+            if(format->sign == POSITIVE){
+                sign = "+";
+            }else if(format->sign == NEGATIVE){
+                sign = "-";
+            }
+        }else if(format->sign == NEGATIVE){
+            sign = "-";
+        }else if(format->sign == POSITIVE && unit->space){
+            sign = " ";
+        }
+    }
+
+    if(sign != NULL){
+        if ((write(1, &sign[0], 1) == WRITE_ERR))
+            return WRITE_ERR;
+        (*print_count)++;
+    }
+    return 0;
+}
+
+
 int print(int *print_count, t_unit *unit, t_format *format)
 {
     int i;
@@ -364,9 +397,19 @@ int print(int *print_count, t_unit *unit, t_format *format)
     {
         if (pad(print_count, format->space_paading, ' ') == WRITE_ERR)
             return WRITE_ERR;
-        if (pad(print_count, format->precision_zeroes + format->width_zeroes, '0') == WRITE_ERR)
+        if (print_sign_and_prefix(print_count, unit, format) == WRITE_ERR)
+            return WRITE_ERR;
+        if (pad(print_count, format->width_zeroes + format->precision_zeroes, '0') == WRITE_ERR)
+            return WRITE_ERR;
+    }else{
+        if (print_sign_and_prefix(print_count, unit, format) == WRITE_ERR)
+            return WRITE_ERR;
+        if (pad(print_count, format->precision_zeroes, '0') == WRITE_ERR)
             return WRITE_ERR;
     }
+
+    
+    
     i = 0;
 
     char *val = NULL;

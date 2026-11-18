@@ -18,7 +18,7 @@ void itoatob(unsigned int u_n, char dest[50], int *i)
 
         dest[*i] = c;
         *i = *i + 1;
-        dest[*i] = '\0';
+        // dest[*i] = '\0';
 
     }
 }
