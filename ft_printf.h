@@ -13,6 +13,10 @@
 #define BLUE "\033[0;34m"
 #define RESET "\033[0m"
 
+#define lower_hex "0123456789abcdef"
+#define upper_hex "0123456789ABCDEF"
+
+
 enum Conversion
 {
     CONV_UNDEFINED,
@@ -113,6 +117,7 @@ void itoatob(unsigned int u_n, char dest[50], int *i);
 void c_cpy(char c, char *s);
 int max_of(int a, int b);
 int min_of(int a, int b);
+void ft_to_hex(unsigned int n, char dest[50], int *i);
 size_t ft_strlen(const char *s);
 
 

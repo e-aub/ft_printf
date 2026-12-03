@@ -50,6 +50,10 @@ void extract_value(t_format *format, t_unit *unit, va_list *list)
             format->sign_len = 1;
         }
         itoatob(u_n, format->buf, &format->length);
+    }else if(unit->conversion == LOWER_HEXA || unit->conversion == UPPER_HEXA){
+        unsigned int n;
+        n = va_arg(*list, unsigned int);
+        
     }
 }
 
