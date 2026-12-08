@@ -117,7 +117,7 @@ void itoatob(unsigned int u_n, char dest[50], int *i);
 void c_cpy(char c, char *s);
 int max_of(int a, int b);
 int min_of(int a, int b);
-void ft_to_hex(unsigned int n, char dest[50], int *i);
+void ft_to_hex(unsigned int n, char dest[50], int *i, enum BOOLEAN upper);
 size_t ft_strlen(const char *s);
 
 

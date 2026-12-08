@@ -5,7 +5,7 @@
 
 enum BOOLEAN is_numeric(enum Conversion conversion)
 {
-    return conversion == DECIMAL;
+    return conversion == DECIMAL || conversion == UPPER_HEXA || conversion == LOWER_HEXA;
 }
 
 void extract_value(t_format *format, t_unit *unit, va_list *list)
@@ -51,8 +51,14 @@ void extract_value(t_format *format, t_unit *unit, va_list *list)
         }
         itoatob(u_n, format->buf, &format->length);
     }else if(unit->conversion == LOWER_HEXA || unit->conversion == UPPER_HEXA){
+
         unsigned int n;
         n = va_arg(*list, unsigned int);
+        ft_to_hex(n, format->buf, &format->length, unit->conversion == UPPER_HEXA);
+        // printf("n is: %d\n", n);
+        // printf("hex is: %s\n", format->buf);
+        // printf("length is: %d\n", format->length);
+
         
     }
 }
@@ -210,7 +216,7 @@ int print(int *print_count, t_unit *unit, t_format *format)
 
     char *val = NULL;
 
-    if (unit->conversion == SINGLE_CHAR || unit->conversion == PERCENT || unit->conversion == DECIMAL)
+    if (unit->conversion == SINGLE_CHAR || unit->conversion == PERCENT || is_numeric(unit->conversion))
     {
         val = format->buf;
     }

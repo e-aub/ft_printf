@@ -105,5 +105,10 @@ int parse_unit(const char **s, t_unit *unit)
     {
         return FALSE;
     }
+    // else{
+    //     if(unit->conversion == UPPER_HEXA || unit->conversion == LOWER_HEXA){
+    //         printf("%s\n", "HEXA!");
+    //     }
+    // }
     return TRUE;
 }

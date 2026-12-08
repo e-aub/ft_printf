@@ -460,36 +460,19 @@
 #include <stdio.h>
 #include "ft_printf.h"
 
-void ft_to_hex(unsigned int n, char *buf, int *i)
-{
-    static char *hex = upper_hex;
-    if (n == 0)
-    {
-        if (i == 0)
-        {
-            buf[0] = '0';
-            buf[1] = '\0';
-            *i = 1;
-        }
-        return;
-    }
-    else
-    {
 
-        int nibble = n & 15;
-        buf[*i] = hex[nibble];
-        *i = (*i) + 1;
-        buf[*i] = '\0';
-        ft_to_hex(n >> 4, buf, i);
-    }
-}
 
 #include "ft_printf.h"
 int main()
 {
-    char hex[50];
-    int length = 0;
-    ft_to_hex(255, hex, &length);
+    // char hex[50];
+    // int length = 0;
+    // ft_to_hex(16 , hex, &length);
 
-    printf("%s\n", hex);
+
+    // printf("%s\n", hex);
+    printf("original: %.x\n", 1000000000);
+
+    ft_printf("ft: %.x\n", 1000000000);
+
 }
