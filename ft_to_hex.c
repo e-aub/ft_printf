@@ -17,3 +17,6 @@ void ft_to_hex(unsigned int n, char buf[50], int *i, enum BOOLEAN upper)
     *i = (*i) + 1;
     buf[*i] = '\0';
 }
+
+
+

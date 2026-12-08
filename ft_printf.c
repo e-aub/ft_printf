@@ -92,6 +92,7 @@ void calculate(t_format *format, t_unit *unit)
 
     format->space_paading = unit->width - total - format->width_zeroes;
 }
+
 void init_format(t_format *format, t_unit *unit, va_list *list)
 {
     format->length = 0;
@@ -107,7 +108,6 @@ void init_format(t_format *format, t_unit *unit, va_list *list)
     extract_value(format, unit, list);
     calculate(format, unit);
 }
-
 
 
 int pad(int *print_count, int count, char with)
