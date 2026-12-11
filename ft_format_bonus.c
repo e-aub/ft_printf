@@ -26,8 +26,8 @@ void	calculate(t_format *format, t_unit *unit)
 		return ;
 	if (unit->precision != NUM_UNDEFINED)
 		apply_precision(format, unit);
-	total = format->length + format->precision_zeroes + format->sign_len
-		+ format->prefix_len;
+	total = format->length + format->precision_zeroes
+		+ ft_strlen(format->prefix);
 	if (is_numeric(unit->conversion) && unit->zero_pad && !unit->left_align
 		&& unit->precision == NUM_UNDEFINED)
 		format->width_zeroes = unit->width - total;
@@ -39,12 +39,10 @@ void	init_format(t_format *format, t_unit *unit, va_list *list)
 	format->length = 0;
 	format->precision_zeroes = 0;
 	format->width_zeroes = 0;
-	format->prefix_len = 0;
 	format->print_count = 0;
-	format->sign = SIGN_UNDEFINED;
-	format->sign_len = 0;
 	format->space_paading = 0;
 	format->value = NULL;
+	format->prefix = "";
 	extract_value(format, unit, list);
 	calculate(format, unit);
 }

@@ -34,13 +34,6 @@ typedef enum e_boolean
 	FALSE = 0
 }					t_boolean;
 
-typedef enum e_sign
-{
-	POSITIVE = 1,
-	NEGATIVE = -1,
-	SIGN_UNDEFINED = 0
-}					t_sign;
-
 typedef struct s_unit
 {
 	t_boolean		left_align;
@@ -58,9 +51,7 @@ typedef struct s_format
 	int				print_count;
 	int				length;
 	int				precision_zeroes;
-	int				sign_len;
-	t_sign			sign;
-	int				prefix_len;
+	char			*prefix;
 	int				width_zeroes;
 	int				space_paading;
 	char			*value;
@@ -92,9 +83,7 @@ void				init_format(t_format *format, t_unit *unit, va_list *list);
 void				calculate(t_format *format, t_unit *unit);
 void				apply_precision(t_format *format, t_unit *unit);
 
-char				*get_sign(t_unit *unit, t_format *format);
-t_boolean			print_sign_or_prefix(int *print_count, t_unit *unit,
-						t_format *format);
+t_boolean			print_sign_or_prefix(int *print_count, t_format *format);
 t_boolean			print_before_value(int *print_count, t_unit *unit,
 						t_format *format);
 t_boolean			print(int *print_count, t_unit *unit, t_format *format);

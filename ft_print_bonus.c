@@ -1,35 +1,13 @@
 #include "ft_printf_bonus.h"
 
-char	*get_sign(t_unit *unit, t_format *format)
+t_boolean	print_sign_or_prefix(int *print_count, t_format *format)
 {
-	if (!is_numeric(unit->conversion))
-		return (NULL);
-	if (unit->show_sign)
-	{
-		if (format->sign == POSITIVE)
-			return ("+");
-		else if (format->sign == NEGATIVE)
-			return ("-");
-	}
-	else if (format->sign == NEGATIVE)
-		return ("-");
-	else if (format->sign == POSITIVE && unit->space)
-		return (" ");
-	return (NULL);
-}
+	size_t	prefix_len;
 
-t_boolean	print_sign_or_prefix(int *print_count, t_unit *unit,
-		t_format *format)
-{
-	char	*sign;
-
-	sign = get_sign(unit, format);
-	if (sign != NULL)
-	{
-		if (write(1, &sign[0], 1) == -1)
-			return (FALSE);
-		(*print_count)++;
-	}
+	prefix_len = ft_strlen(format->prefix);
+	if (write(1, format->prefix, prefix_len) == -1)
+		return (FALSE);
+	(*print_count) = (*print_count) + prefix_len;
 	return (TRUE);
 }
 
@@ -39,7 +17,7 @@ t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 	{
 		if (!pad(print_count, format->space_paading, ' '))
 			return (FALSE);
-		if (!print_sign_or_prefix(print_count, unit, format))
+		if (!print_sign_or_prefix(print_count, format))
 			return (FALSE);
 		if (!pad(print_count, format->width_zeroes + format->precision_zeroes,
 				'0'))
@@ -47,7 +25,7 @@ t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 	}
 	else
 	{
-		if (!print_sign_or_prefix(print_count, unit, format))
+		if (!print_sign_or_prefix(print_count, format))
 			return (FALSE);
 		if (!pad(print_count, format->precision_zeroes, '0'))
 			return (FALSE);
