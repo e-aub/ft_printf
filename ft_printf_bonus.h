@@ -56,6 +56,7 @@ typedef struct s_format
 	int				space_paading;
 	char			*value;
 	char			buf[BUF_SIZE];
+	t_boolean		is_zero;
 }					t_format;
 
 int					ft_printf(const char *s, ...);

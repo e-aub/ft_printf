@@ -12,7 +12,7 @@ void	apply_precision(t_format *format, t_unit *unit)
 		format->length = min_of(format->length, unit->precision);
 	else if (is_numeric(unit->conversion))
 	{
-		if (unit->precision == 0 && format->buf[0] == '0')
+		if (unit->precision == 0 && format->is_zero)
 			format->length = 0;
 		format->precision_zeroes = max_of(0, unit->precision - format->length);
 	}
@@ -41,6 +41,7 @@ void	init_format(t_format *format, t_unit *unit, va_list *list)
 	format->width_zeroes = 0;
 	format->print_count = 0;
 	format->space_paading = 0;
+	format->is_zero = FALSE;
 	format->value = NULL;
 	format->prefix = "";
 	extract_value(format, unit, list);

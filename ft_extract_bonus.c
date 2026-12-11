@@ -31,14 +31,12 @@ void	extract_decimal(t_format *format, t_unit *unit, va_list *list)
 	}
 	else
 	{
+		if (n == 0)
+			format->is_zero = TRUE;
 		if (unit->show_sign)
-		{
 			format->prefix = "+";
-		}
 		else if (unit->space)
-		{
 			format->prefix = " ";
-		}
 	}
 	itoatob(u_n, format->buf, &format->length);
 }
@@ -48,7 +46,11 @@ void	extract_hex(t_format *format, t_unit *unit, va_list *list)
 	unsigned int	n;
 
 	n = va_arg(*list, unsigned int);
-	if (unit->alt_form && n != 0)
+	if (n == 0)
+	{
+		format->is_zero = TRUE;
+	}
+	if (unit->alt_form && !format->is_zero)
 	{
 		if (unit->conversion == UPPER_HEXA)
 		{
