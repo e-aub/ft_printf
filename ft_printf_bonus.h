@@ -5,6 +5,8 @@
 # include <stdarg.h>
 # include <unistd.h>
 
+# define BUF_SIZE 17
+
 typedef enum e_conversion
 {
 	CONV_UNDEFINED,
@@ -62,7 +64,7 @@ typedef struct s_format
 	int				width_zeroes;
 	int				space_paading;
 	char			*value;
-	char			buf[50];
+	char			buf[BUF_SIZE];
 }					t_format;
 
 int					ft_printf(const char *s, ...);
@@ -101,8 +103,8 @@ t_boolean			pad(int *print_count, int count, char with);
 t_boolean			put_str_n(int *print_count, char *s, int length);
 
 int					ft_atoi(const char **s);
-void				itoatob(unsigned int u_n, char dest[50], int *i);
-void				ft_to_hex(unsigned int n, char buf[50], int *i,
+void				itoatob(unsigned int u_n, char *dest, int *i);
+void				ft_to_hex(unsigned int n, char *buf, int *i,
 						t_boolean upper);
 
 void				c_cpy(char c, char *s);

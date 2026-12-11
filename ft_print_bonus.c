@@ -57,16 +57,9 @@ t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 
 t_boolean	print(int *print_count, t_unit *unit, t_format *format)
 {
-	char	*val;
-
 	if (!print_before_value(print_count, unit, format))
 		return (FALSE);
-	if (unit->conversion == SINGLE_CHAR || unit->conversion == PERCENT
-		|| is_numeric(unit->conversion))
-		val = format->buf;
-	else
-		val = format->value;
-	if (!put_str_n(print_count, val, format->length))
+	if (!put_str_n(print_count, format->value, format->length))
 		return (FALSE);
 	if (unit->left_align)
 	{

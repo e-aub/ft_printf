@@ -21,7 +21,7 @@ int	ft_atoi(const char **s)
 	return (res);
 }
 
-void	itoatob(unsigned int u_n, char dest[50], int *i)
+void	itoatob(unsigned int u_n, char *dest, int *i)
 {
 	char	c;
 
@@ -40,7 +40,7 @@ void	itoatob(unsigned int u_n, char dest[50], int *i)
 	}
 }
 
-void	ft_to_hex(unsigned int n, char buf[50], int *i, t_boolean upper)
+void	ft_to_hex(unsigned int n, char *buf, int *i, t_boolean upper)
 {
 	int	nibble;
 

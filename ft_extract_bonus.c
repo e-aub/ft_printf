@@ -46,6 +46,7 @@ void	extract_hex(t_format *format, t_unit *unit, va_list *list)
 
 void	extract_value(t_format *format, t_unit *unit, va_list *list)
 {
+	format->value = format->buf;
 	if (unit->conversion == PERCENT)
 	{
 		c_cpy('%', format->buf);
