@@ -18,59 +18,60 @@ char	*get_sign(t_unit *unit, t_format *format)
 	return (NULL);
 }
 
-int	print_sign_or_prefix(int *print_count, t_unit *unit, t_format *format)
+t_boolean	print_sign_or_prefix(int *print_count, t_unit *unit,
+		t_format *format)
 {
 	char	*sign;
 
 	sign = get_sign(unit, format);
 	if (sign != NULL)
 	{
-		if ((write(1, &sign[0], 1) == WRITE_ERR))
-			return (WRITE_ERR);
+		if (write(1, &sign[0], 1) == -1)
+			return (FALSE);
 		(*print_count)++;
 	}
-	return (0);
+	return (TRUE);
 }
 
-int	print_before_value(int *print_count, t_unit *unit, t_format *format)
+t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 {
 	if (!unit->left_align)
 	{
-		if (pad(print_count, format->space_paading, ' ') == WRITE_ERR)
-			return (WRITE_ERR);
-		if (print_sign_or_prefix(print_count, unit, format) == WRITE_ERR)
-			return (WRITE_ERR);
-		if (pad(print_count, format->width_zeroes + format->precision_zeroes,
-				'0') == WRITE_ERR)
-			return (WRITE_ERR);
+		if (!pad(print_count, format->space_paading, ' '))
+			return (FALSE);
+		if (!print_sign_or_prefix(print_count, unit, format))
+			return (FALSE);
+		if (!pad(print_count, format->width_zeroes + format->precision_zeroes,
+				'0'))
+			return (FALSE);
 	}
 	else
 	{
-		if (print_sign_or_prefix(print_count, unit, format) == WRITE_ERR)
-			return (WRITE_ERR);
-		if (pad(print_count, format->precision_zeroes, '0') == WRITE_ERR)
-			return (WRITE_ERR);
+		if (!print_sign_or_prefix(print_count, unit, format))
+			return (FALSE);
+		if (!pad(print_count, format->precision_zeroes, '0'))
+			return (FALSE);
 	}
-	return (0);
+	return (TRUE);
 }
 
-int	print(int *print_count, t_unit *unit, t_format *format)
+t_boolean	print(int *print_count, t_unit *unit, t_format *format)
 {
 	char	*val;
 
-	if (print_before_value(print_count, unit, format) == WRITE_ERR)
-		return (WRITE_ERR);
+	if (!print_before_value(print_count, unit, format))
+		return (FALSE);
 	if (unit->conversion == SINGLE_CHAR || unit->conversion == PERCENT
 		|| is_numeric(unit->conversion))
 		val = format->buf;
 	else
 		val = format->value;
-	if (put_str_n(print_count, val, format->length) == WRITE_ERR)
-		return (WRITE_ERR);
+	if (!put_str_n(print_count, val, format->length))
+		return (FALSE);
 	if (unit->left_align)
 	{
-		if (pad(print_count, format->space_paading, ' ') == WRITE_ERR)
-			return (WRITE_ERR);
+		if (!pad(print_count, format->space_paading, ' '))
+			return (FALSE);
 	}
-	return (0);
+	return (TRUE);
 }

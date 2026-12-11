@@ -17,15 +17,15 @@ void	parse_flags(const char **s, t_unit *unit)
 	while (**s)
 	{
 		if (**s == '-')
-			unit->left_align = 1;
+			unit->left_align = TRUE;
 		else if (**s == '0')
-			unit->zero_pad = 1;
+			unit->zero_pad = TRUE;
 		else if (**s == '+')
-			unit->show_sign = 1;
+			unit->show_sign = TRUE;
 		else if (**s == ' ')
-			unit->space = 1;
+			unit->space = TRUE;
 		else if (**s == '#')
-			unit->alt_form = 1;
+			unit->alt_form = TRUE;
 		else
 			return ;
 		(*s)++;
@@ -37,6 +37,8 @@ void	parse_width(const char **s, t_unit *unit)
 	int	width;
 
 	width = ft_atoi(s);
+	if (width == NUM_UNDEFINED)
+		width = 0;
 	unit->width = width;
 }
 

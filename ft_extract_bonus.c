@@ -27,7 +27,7 @@ void	extract_decimal(t_format *format, t_unit *unit, va_list *list)
 	format->sign = POSITIVE;
 	if (n < 0)
 	{
-		u_n = -n;
+		u_n = -u_n;
 		format->sign_len = 1;
 		format->sign = NEGATIVE;
 	}
@@ -41,8 +41,7 @@ void	extract_hex(t_format *format, t_unit *unit, va_list *list)
 	unsigned int	n;
 
 	n = va_arg(*list, unsigned int);
-	ft_to_hex(n, format->buf, &format->length,
-		unit->conversion == UPPER_HEXA);
+	ft_to_hex(n, format->buf, &format->length, unit->conversion == UPPER_HEXA);
 }
 
 void	extract_value(t_format *format, t_unit *unit, va_list *list)
@@ -58,7 +57,6 @@ void	extract_value(t_format *format, t_unit *unit, va_list *list)
 		extract_char(format, list);
 	else if (unit->conversion == DECIMAL)
 		extract_decimal(format, unit, list);
-	else if (unit->conversion == LOWER_HEXA
-		|| unit->conversion == UPPER_HEXA)
+	else if (unit->conversion == LOWER_HEXA || unit->conversion == UPPER_HEXA)
 		extract_hex(format, unit, list);
 }

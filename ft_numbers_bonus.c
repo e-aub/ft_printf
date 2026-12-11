@@ -3,7 +3,7 @@
 int	ft_atoi(const char **s)
 {
 	unsigned long	res;
-	enum e_boolean	exist;
+	t_boolean		exist;
 
 	res = 0;
 	exist = FALSE;
@@ -40,7 +40,7 @@ void	itoatob(unsigned int u_n, char dest[50], int *i)
 	}
 }
 
-void	ft_to_hex(unsigned int n, char buf[50], int *i, enum e_boolean upper)
+void	ft_to_hex(unsigned int n, char buf[50], int *i, t_boolean upper)
 {
 	int	nibble;
 

@@ -1,6 +1,6 @@
 #include "ft_printf_bonus.h"
 
-enum e_boolean	is_numeric(enum e_conversion conversion)
+t_boolean	is_numeric(t_conversion conversion)
 {
 	return (conversion == DECIMAL || conversion == UPPER_HEXA
 		|| conversion == LOWER_HEXA);
@@ -14,10 +14,7 @@ void	apply_precision(t_format *format, t_unit *unit)
 	{
 		if (unit->precision == 0 && format->buf[0] == '0')
 			format->length = 0;
-		if (unit->precision < format->length)
-			unit->precision = format->length;
-		format->precision_zeroes = max_of(0,
-				unit->precision - format->length);
+		format->precision_zeroes = max_of(0, unit->precision - format->length);
 	}
 }
 
@@ -29,10 +26,10 @@ void	calculate(t_format *format, t_unit *unit)
 		return ;
 	if (unit->precision != NUM_UNDEFINED)
 		apply_precision(format, unit);
-	total = format->length + format->precision_zeroes
-		+ format->sign_len + format->prefix_len;
-	if (is_numeric(unit->conversion) && unit->zero_pad
-		&& !unit->left_align && unit->precision == NUM_UNDEFINED)
+	total = format->length + format->precision_zeroes + format->sign_len
+		+ format->prefix_len;
+	if (is_numeric(unit->conversion) && unit->zero_pad && !unit->left_align
+		&& unit->precision == NUM_UNDEFINED)
 		format->width_zeroes = unit->width - total;
 	format->space_paading = unit->width - total - format->width_zeroes;
 }
