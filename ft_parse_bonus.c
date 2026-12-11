@@ -64,10 +64,8 @@ void	parse_conversion(const char **s, t_unit *unit)
 		unit->conversion = STRING;
 	else if (**s == 'p')
 		unit->conversion = POINTER;
-	else if (**s == 'd')
+	else if (**s == 'd' || **s == 'i')
 		unit->conversion = DECIMAL;
-	else if (**s == 'i')
-		unit->conversion = INTEGER;
 	else if (**s == 'u')
 		unit->conversion = UNSIGNED;
 	else if (**s == 'X')

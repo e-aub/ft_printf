@@ -21,41 +21,11 @@ int	ft_atoi(const char **s)
 	return (res);
 }
 
-void	itoatob(unsigned int u_n, char *dest, int *i)
+void	ft_utoa_base(unsigned long n, t_format *format, char *digits,
+		unsigned long base)
 {
-	char	c;
-
-	if (u_n <= 9)
-	{
-		c = u_n + 48;
-		dest[*i] = c;
-		*i = *i + 1;
-	}
-	else
-	{
-		itoatob(u_n / 10, dest, i);
-		c = (u_n % 10) + 48;
-		dest[*i] = c;
-		*i = *i + 1;
-	}
-}
-
-void	ft_to_hex(unsigned int n, char *buf, int *i, t_boolean upper)
-{
-	int	nibble;
-
-	if (n >= 16)
-		ft_to_hex(n >> 4, buf, i, upper);
-	nibble = n & 15;
-	if (nibble <= 9)
-		buf[*i] = (char)(nibble + 48);
-	else
-	{
-		if (upper)
-			buf[*i] = 'A' + (nibble - 10);
-		else
-			buf[*i] = 'a' + (nibble - 10);
-	}
-	*i = (*i) + 1;
-	buf[*i] = '\0';
+	if (n >= base)
+		ft_utoa_base(n / base, format, digits, base);
+	format->buf[format->length] = digits[n % base];
+	format->length++;
 }

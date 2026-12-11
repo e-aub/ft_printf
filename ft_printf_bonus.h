@@ -5,7 +5,10 @@
 # include <stdarg.h>
 # include <unistd.h>
 
-# define BUF_SIZE 17
+# define BUF_SIZE 16
+# define DEC_DIGITS "0123456789"
+# define HEX_LOWER "0123456789abcdef"
+# define HEX_UPPER "0123456789ABCDEF"
 
 typedef enum e_conversion
 {
@@ -14,7 +17,6 @@ typedef enum e_conversion
 	STRING,
 	POINTER,
 	DECIMAL,
-	INTEGER,
 	UNSIGNED,
 	UPPER_HEXA,
 	LOWER_HEXA,
@@ -78,6 +80,8 @@ void				extract_char(t_format *format, va_list *list);
 void				extract_decimal(t_format *format, t_unit *unit,
 						va_list *list);
 void				extract_hex(t_format *format, t_unit *unit, va_list *list);
+void				extract_pointer(t_format *format, va_list *list);
+void				extract_unsigned(t_format *format, va_list *list);
 
 t_boolean			is_numeric(t_conversion conversion);
 void				init_format(t_format *format, t_unit *unit, va_list *list);
@@ -93,9 +97,8 @@ t_boolean			pad(int *print_count, int count, char with);
 t_boolean			put_str_n(int *print_count, char *s, int length);
 
 int					ft_atoi(const char **s);
-void				itoatob(unsigned int u_n, char *dest, int *i);
-void				ft_to_hex(unsigned int n, char *buf, int *i,
-						t_boolean upper);
+void				ft_utoa_base(unsigned long n, t_format *format,
+						char *digits, unsigned long base);
 
 void				c_cpy(char c, char *s);
 int					max_of(int a, int b);

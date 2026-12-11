@@ -2,8 +2,8 @@
 
 t_boolean	is_numeric(t_conversion conversion)
 {
-	return (conversion == DECIMAL || conversion == UPPER_HEXA
-		|| conversion == LOWER_HEXA);
+	return (conversion == DECIMAL || conversion == UNSIGNED
+		|| conversion == UPPER_HEXA || conversion == LOWER_HEXA);
 }
 
 void	apply_precision(t_format *format, t_unit *unit)

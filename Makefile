@@ -6,6 +6,7 @@ CFLAGS		= -Wall -Wextra -Werror
 BONUS_SRCS	= ft_printf_bonus.c \
 			  ft_parse_bonus.c \
 			  ft_extract_bonus.c \
+			  ft_extract_num_bonus.c \
 			  ft_format_bonus.c \
 			  ft_print_bonus.c \
 			  ft_write_bonus.c \
