@@ -31,7 +31,7 @@ void	calculate(t_format *format, t_unit *unit)
 	if (is_numeric(unit->conversion) && unit->zero_pad && !unit->left_align
 		&& unit->precision == NUM_UNDEFINED)
 		format->width_zeroes = unit->width - total;
-	format->space_paading = unit->width - total - format->width_zeroes;
+	format->width_spaces = unit->width - total - format->width_zeroes;
 }
 
 void	init_format(t_format *format, t_unit *unit, va_list *list)
@@ -39,8 +39,7 @@ void	init_format(t_format *format, t_unit *unit, va_list *list)
 	format->length = 0;
 	format->precision_zeroes = 0;
 	format->width_zeroes = 0;
-	format->print_count = 0;
-	format->space_paading = 0;
+	format->width_spaces = 0;
 	format->is_zero = FALSE;
 	format->value = NULL;
 	format->prefix = "";

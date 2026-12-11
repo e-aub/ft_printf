@@ -9,6 +9,9 @@
 # define DEC_DIGITS "0123456789"
 # define HEX_LOWER "0123456789abcdef"
 # define HEX_UPPER "0123456789ABCDEF"
+# define NULL_STR "(null)"
+# define NULL_STR_LEN 6
+# define NIL_STR "(nil)"
 
 typedef enum e_conversion
 {
@@ -50,12 +53,11 @@ typedef struct s_unit
 
 typedef struct s_format
 {
-	int				print_count;
 	int				length;
 	int				precision_zeroes;
 	char			*prefix;
 	int				width_zeroes;
-	int				space_paading;
+	int				width_spaces;
 	char			*value;
 	char			buf[BUF_SIZE];
 	t_boolean		is_zero;
@@ -75,7 +77,8 @@ void				parse_conversion(const char **s, t_unit *unit);
 
 void				extract_value(t_format *format, t_unit *unit,
 						va_list *list);
-void				extract_string(t_format *format, va_list *list);
+void				extract_string(t_format *format, t_unit *unit,
+						va_list *list);
 void				extract_char(t_format *format, va_list *list);
 void				extract_decimal(t_format *format, t_unit *unit,
 						va_list *list);

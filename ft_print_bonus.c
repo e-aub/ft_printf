@@ -15,7 +15,7 @@ t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 {
 	if (!unit->left_align)
 	{
-		if (!pad(print_count, format->space_paading, ' '))
+		if (!pad(print_count, format->width_spaces, ' '))
 			return (FALSE);
 		if (!print_sign_or_prefix(print_count, format))
 			return (FALSE);
@@ -41,7 +41,7 @@ t_boolean	print(int *print_count, t_unit *unit, t_format *format)
 		return (FALSE);
 	if (unit->left_align)
 	{
-		if (!pad(print_count, format->space_paading, ' '))
+		if (!pad(print_count, format->width_spaces, ' '))
 			return (FALSE);
 	}
 	return (TRUE);
