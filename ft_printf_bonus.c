@@ -16,49 +16,49 @@ t_boolean	parse_unit(const char **s, t_unit *unit)
 	return (TRUE);
 }
 
-t_boolean	print_unit(t_unit *unit, int *print_count, va_list *list)
+t_boolean	print_unit(int *print_count, t_unit *unit, va_list *list)
 {
 	t_format	format;
 
 	init_format(&format, unit, list);
-	return (print(print_count, unit, &format));
+	return (print(print_count, &format, unit));
 }
 
-t_boolean	handle_unit(const char **s, int *count, va_list *list)
+t_boolean	handle_unit(const char **s, int *print_count, va_list *list)
 {
 	t_unit	unit;
 
 	(*s)++;
 	if (!parse_unit(s, &unit))
 		return (FALSE);
-	if (!print_unit(&unit, count, list))
+	if (!print_unit(print_count, &unit, list))
 		return (FALSE);
 	return (TRUE);
 }
 
-t_boolean	handle_literal(const char **s, int *count)
+t_boolean	handle_literal(const char **s, int *print_count)
 {
 	if (write(1, *s, 1) == -1)
 		return (FALSE);
-	*count += 1;
+	(*print_count)++;
 	(*s)++;
 	return (TRUE);
 }
 
 int	ft_printf(const char *s, ...)
 {
-	int			written_count;
+	int			print_count;
 	t_boolean	ok;
 	va_list		list;
 
-	written_count = 0;
+	print_count = 0;
 	va_start(list, s);
 	while (*s)
 	{
 		if (*s == '%')
-			ok = handle_unit(&s, &written_count, &list);
+			ok = handle_unit(&s, &print_count, &list);
 		else
-			ok = handle_literal(&s, &written_count);
+			ok = handle_literal(&s, &print_count);
 		if (!ok)
 		{
 			va_end(list);
@@ -66,5 +66,5 @@ int	ft_printf(const char *s, ...)
 		}
 	}
 	va_end(list);
-	return (written_count);
+	return (print_count);
 }

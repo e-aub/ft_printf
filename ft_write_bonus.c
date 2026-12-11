@@ -1,13 +1,11 @@
 #include "ft_printf_bonus.h"
 
-t_boolean	pad(int *print_count, int count, char with)
+t_boolean	pad(int *print_count, int n, char with)
 {
 	int	i;
 
 	i = 0;
-	if (count <= 0)
-		return (TRUE);
-	while (i < count)
+	while (i < n)
 	{
 		if (write(1, &with, 1) == -1)
 			return (FALSE);

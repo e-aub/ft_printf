@@ -21,7 +21,7 @@ void	extract_decimal(t_format *format, t_unit *unit, va_list *list)
 		else if (unit->space)
 			format->prefix = " ";
 	}
-	ft_utoa_base(u_n, format, DEC_DIGITS, 10);
+	ft_utoa_base(format, u_n, DEC_DIGITS, 10);
 }
 
 void	extract_hex(t_format *format, t_unit *unit, va_list *list)
@@ -42,7 +42,7 @@ void	extract_hex(t_format *format, t_unit *unit, va_list *list)
 		else if (unit->conversion == LOWER_HEXA)
 			format->prefix = "0x";
 	}
-	ft_utoa_base(n, format, digits, 16);
+	ft_utoa_base(format, n, digits, 16);
 }
 
 void	extract_pointer(t_format *format, va_list *list)
@@ -52,12 +52,12 @@ void	extract_pointer(t_format *format, va_list *list)
 	p = va_arg(*list, void *);
 	if (!p)
 	{
-		format->value = "(nil)";
+		format->value = NIL_STR;
 		format->length = ft_strlen(format->value);
 		return ;
 	}
 	format->prefix = "0x";
-	ft_utoa_base((unsigned long)p, format, HEX_LOWER, 16);
+	ft_utoa_base(format, (unsigned long)p, HEX_LOWER, 16);
 }
 
 void	extract_unsigned(t_format *format, va_list *list)
@@ -67,5 +67,5 @@ void	extract_unsigned(t_format *format, va_list *list)
 	n = va_arg(*list, unsigned int);
 	if (n == 0)
 		format->is_zero = TRUE;
-	ft_utoa_base(n, format, DEC_DIGITS, 10);
+	ft_utoa_base(format, n, DEC_DIGITS, 10);
 }

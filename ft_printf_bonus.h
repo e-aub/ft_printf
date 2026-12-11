@@ -64,10 +64,11 @@ typedef struct s_format
 }					t_format;
 
 int					ft_printf(const char *s, ...);
-t_boolean			handle_unit(const char **s, int *count, va_list *list);
-t_boolean			handle_literal(const char **s, int *count);
+t_boolean			handle_unit(const char **s, int *print_count,
+						va_list *list);
+t_boolean			handle_literal(const char **s, int *print_count);
 t_boolean			parse_unit(const char **s, t_unit *unit);
-t_boolean			print_unit(t_unit *unit, int *print_count, va_list *list);
+t_boolean			print_unit(int *print_count, t_unit *unit, va_list *list);
 
 void				init_unit(t_unit *unit);
 void				parse_flags(const char **s, t_unit *unit);
@@ -92,15 +93,15 @@ void				calculate(t_format *format, t_unit *unit);
 void				apply_precision(t_format *format, t_unit *unit);
 
 t_boolean			print_sign_or_prefix(int *print_count, t_format *format);
-t_boolean			print_before_value(int *print_count, t_unit *unit,
-						t_format *format);
-t_boolean			print(int *print_count, t_unit *unit, t_format *format);
+t_boolean			print_before_value(int *print_count, t_format *format,
+						t_unit *unit);
+t_boolean			print(int *print_count, t_format *format, t_unit *unit);
 
-t_boolean			pad(int *print_count, int count, char with);
+t_boolean			pad(int *print_count, int n, char with);
 t_boolean			put_str_n(int *print_count, char *s, int length);
 
 int					ft_atoi(const char **s);
-void				ft_utoa_base(unsigned long n, t_format *format,
+void				ft_utoa_base(t_format *format, unsigned long n,
 						char *digits, unsigned long base);
 
 void				c_cpy(char c, char *s);

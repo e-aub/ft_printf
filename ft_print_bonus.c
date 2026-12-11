@@ -11,7 +11,7 @@ t_boolean	print_sign_or_prefix(int *print_count, t_format *format)
 	return (TRUE);
 }
 
-t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
+t_boolean	print_before_value(int *print_count, t_format *format, t_unit *unit)
 {
 	if (!unit->left_align)
 	{
@@ -33,9 +33,9 @@ t_boolean	print_before_value(int *print_count, t_unit *unit, t_format *format)
 	return (TRUE);
 }
 
-t_boolean	print(int *print_count, t_unit *unit, t_format *format)
+t_boolean	print(int *print_count, t_format *format, t_unit *unit)
 {
-	if (!print_before_value(print_count, unit, format))
+	if (!print_before_value(print_count, format, unit))
 		return (FALSE);
 	if (!put_str_n(print_count, format->value, format->length))
 		return (FALSE);

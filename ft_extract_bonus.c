@@ -1,10 +1,15 @@
 #include "ft_printf_bonus.h"
 
-void	extract_string(t_format *format, va_list *list)
+void	extract_string(t_format *format, t_unit *unit, va_list *list)
 {
 	format->value = va_arg(*list, char *);
 	if (!format->value)
-		format->value = "(null)";
+	{
+		if (unit->precision != NUM_UNDEFINED && unit->precision < NULL_STR_LEN)
+			format->value = "";
+		else
+			format->value = NULL_STR;
+	}
 	format->length = ft_strlen(format->value);
 }
 
@@ -26,7 +31,7 @@ void	extract_value(t_format *format, t_unit *unit, va_list *list)
 		format->length = 1;
 	}
 	else if (unit->conversion == STRING)
-		extract_string(format, list);
+		extract_string(format, unit, list);
 	else if (unit->conversion == SINGLE_CHAR)
 		extract_char(format, list);
 	else if (unit->conversion == DECIMAL)

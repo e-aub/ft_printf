@@ -21,11 +21,11 @@ int	ft_atoi(const char **s)
 	return (res);
 }
 
-void	ft_utoa_base(unsigned long n, t_format *format, char *digits,
+void	ft_utoa_base(t_format *format, unsigned long n, char *digits,
 		unsigned long base)
 {
 	if (n >= base)
-		ft_utoa_base(n / base, format, digits, base);
+		ft_utoa_base(format, n / base, digits, base);
 	format->buf[format->length] = digits[n % base];
 	format->length++;
 }
