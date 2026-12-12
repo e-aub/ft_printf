@@ -26,14 +26,20 @@ t_boolean	print_unit(int *print_count, t_unit *unit, va_list *list)
 
 t_boolean	handle_unit(const char **s, int *print_count, va_list *list)
 {
-	t_unit	unit;
+	t_unit		unit;
+	const char	*percent;
 
+	percent = *s;
 	(*s)++;
 	if (!parse_unit(s, &unit))
-		return (FALSE);
-	if (!print_unit(print_count, &unit, list))
-		return (FALSE);
-	return (TRUE);
+	{
+		if (**s == '\0' || unit.width == NUM_ERROR
+			|| unit.precision == NUM_ERROR)
+			return (FALSE);
+		*s = percent;
+		return (handle_literal(s, print_count));
+	}
+	return (print_unit(print_count, &unit, list));
 }
 
 t_boolean	handle_literal(const char **s, int *print_count)
