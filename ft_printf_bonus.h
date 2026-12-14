@@ -61,6 +61,7 @@ typedef struct s_format
 	char			*value;
 	char			buf[BUF_SIZE];
 	t_boolean		is_zero;
+	t_boolean		numeric;
 }					t_format;
 
 int					ft_printf(const char *s, ...);
@@ -87,7 +88,6 @@ void				extract_hex(t_format *format, t_unit *unit, va_list *list);
 void				extract_pointer(t_format *format, va_list *list);
 void				extract_unsigned(t_format *format, va_list *list);
 
-t_boolean			is_numeric(t_conversion conversion);
 void				init_format(t_format *format, t_unit *unit, va_list *list);
 void				calculate(t_format *format, t_unit *unit);
 void				apply_precision(t_format *format, t_unit *unit);

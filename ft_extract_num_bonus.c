@@ -21,6 +21,7 @@ void	extract_decimal(t_format *format, t_unit *unit, va_list *list)
 		else if (unit->space)
 			format->prefix = " ";
 	}
+	format->numeric = TRUE;
 	ft_utoa_base(format, u_n, DEC_DIGITS, 10);
 }
 
@@ -42,6 +43,7 @@ void	extract_hex(t_format *format, t_unit *unit, va_list *list)
 		else if (unit->conversion == LOWER_HEXA)
 			format->prefix = "0x";
 	}
+	format->numeric = TRUE;
 	ft_utoa_base(format, n, digits, 16);
 }
 
@@ -57,6 +59,7 @@ void	extract_pointer(t_format *format, va_list *list)
 		return ;
 	}
 	format->prefix = "0x";
+	format->numeric = TRUE;
 	ft_utoa_base(format, (unsigned long)p, HEX_LOWER, 16);
 }
 
@@ -67,5 +70,6 @@ void	extract_unsigned(t_format *format, va_list *list)
 	n = va_arg(*list, unsigned int);
 	if (n == 0)
 		format->is_zero = TRUE;
+	format->numeric = TRUE;
 	ft_utoa_base(format, n, DEC_DIGITS, 10);
 }

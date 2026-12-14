@@ -1,16 +1,10 @@
 #include "ft_printf_bonus.h"
 
-t_boolean	is_numeric(t_conversion conversion)
-{
-	return (conversion == DECIMAL || conversion == UNSIGNED
-		|| conversion == UPPER_HEXA || conversion == LOWER_HEXA);
-}
-
 void	apply_precision(t_format *format, t_unit *unit)
 {
 	if (unit->conversion == STRING)
 		format->length = min_of(format->length, unit->precision);
-	else if (is_numeric(unit->conversion))
+	else if (format->numeric)
 	{
 		if (unit->precision == 0 && format->is_zero)
 			format->length = 0;
@@ -28,7 +22,7 @@ void	calculate(t_format *format, t_unit *unit)
 		apply_precision(format, unit);
 	total = format->length + format->precision_zeroes
 		+ ft_strlen(format->prefix);
-	if (is_numeric(unit->conversion) && unit->zero_pad && !unit->left_align
+	if (format->numeric && unit->zero_pad && !unit->left_align
 		&& unit->precision == NUM_UNDEFINED)
 		format->width_zeroes = unit->width - total;
 	format->width_spaces = unit->width - total - format->width_zeroes;
@@ -41,6 +35,7 @@ void	init_format(t_format *format, t_unit *unit, va_list *list)
 	format->width_zeroes = 0;
 	format->width_spaces = 0;
 	format->is_zero = FALSE;
+	format->numeric = FALSE;
 	format->value = NULL;
 	format->prefix = "";
 	extract_value(format, unit, list);
