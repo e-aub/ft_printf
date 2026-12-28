@@ -89,7 +89,7 @@ Invalid formats behave like glibc: an unknown conversion (`%k`) is printed as te
 - **One `value` pointer:** it points either to the string argument or to `buf`, so printing does not depend on the conversion.
 - **One conversion function:** `ft_utoa_base` replaces the separate decimal and hexadecimal functions, using a different digit string for each base.
 - **A fixed buffer, no `malloc`:** the longest value is a 64-bit pointer, 16 hexadecimal digits, so `buf[16]` is enough. Nothing to free, nothing to leak.
-- **Negative numbers as `unsigned int`:** the sign goes to `prefix`, so `INT_MIN` prints correctly and zeroes can go between the sign and the digits (`-0042`).
+- **Sign apart from the digits:** the sign goes to `prefix`, so zeroes can go between the sign and the digits (`-0042`).
 
 ## Resources
 
