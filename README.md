@@ -4,9 +4,9 @@
 
 ## Description
 
-The goal of this project is to recode `printf()` and learn how variadic functions work in C (`va_start`, `va_arg`, `va_end`).
+This project recodes `printf()` to learn how variadic functions work in C (`va_start`, `va_arg`, `va_end`) and how `printf` works.
 
-`ft_printf` returns the number of characters printed, or `-1` on error. It is built as the static library `libftprintf.a`.
+`ft_printf` returns the number of characters it printed, or `-1` on error. `make` builds it into the static library `libftprintf.a`.
 
 Supported conversions:
 
@@ -62,43 +62,43 @@ cc -Wall -Wextra -Werror main.c -L. -lftprintf -o test
 ./test
 ```
 
-For the mandatory part, run `make` and include `ft_printf.h` instead.
+For the mandatory part, run `make` and include `ft_printf.h` instead, though both parts have the same code: the subject requires the bonus in separate `_bonus` files.
 
 ## Algorithm
 
 ### Explanation
 
-Characters other than `%` are written as they are. Each `%` is handled in three steps:
+`ft_printf` writes every character except `%` as it is. For each `%`, it goes through three steps:
 
-1. **Parse** the format into a `t_unit`: flags, width, precision and conversion, read in that order.
-2. **Compute** a `t_format` from the argument: the `value` to write, its `prefix` (sign or `0x`), and how many zeroes and spaces to add.
-3. **Print** the parts in order:
+1. **Parse:** `parse_unit` reads the flags, width, precision and conversion into a `t_unit`, in that order.
+2. **Compute:** `init_format` takes the argument and fills a `t_format` with the `value` to write, its `prefix` (sign or `0x`), and the number of zeroes and spaces to add.
+3. **Print:** `print` writes the parts in this order:
 
 ```
 right aligned:  [spaces][prefix][zeroes][value]
 left aligned:   [prefix][zeroes][value][spaces]
 ```
 
-Invalid formats behave like glibc: an unknown conversion (`%k`) is printed as text, and a `%` at the end of the string or a width larger than `INT_MAX` returns `-1`.
+Invalid formats follow glibc: `%k` prints as text, and a `%` at the end of the string or a width above `INT_MAX` returns `-1`.
 
 ### Justification
 
-- **Parsing in a fixed order:** the first version was a state machine. The format always comes in the same order, `%[flags][width][.precision]conversion`, so one function per part, called in that order, is simpler.
-- **Computing before printing:** the first version printed while computing, and every flag became a special case in the printing code (zero padding with `-`, precision 0 on the value 0). Now `calculate` applies all the rules once, and printing only writes counts of characters.
-- **One `prefix` string:** the sign and the `0x` were stored separately, with their lengths. They are always written at the same place, so a single string replaces them.
-- **One `value` pointer:** it points either to the string argument or to `buf`, so printing does not depend on the conversion.
-- **One conversion function:** `ft_utoa_base` replaces the separate decimal and hexadecimal functions, using a different digit string for each base.
-- **A fixed buffer, no `malloc`:** the longest value is a 64-bit pointer, 16 hexadecimal digits, so `buf[16]` is enough. Nothing to free, nothing to leak.
-- **Sign apart from the digits:** the sign goes to `prefix`, so zeroes can go between the sign and the digits (`-0042`).
+- **Parsing in a fixed order:** my first version was a state machine. The format follows `%[flags][width][.precision]conversion`, so I replaced it with one function per part, called in that order.
+- **Computing before printing:** my first version printed while computing, so each flag added a special case to the printing code, like zero padding with `-` or precision 0 on the value 0. Now `calculate` applies the rules once, and `print` only writes counts of characters.
+- **One `prefix` string:** I stored the sign and the `0x` separately, each with its length. Both go in the same place, so one string holds either.
+- **One `value` pointer:** `value` points to the string argument or to `buf`, so `print` writes the same way for every conversion.
+- **One conversion function:** `ft_utoa_base` replaced my separate decimal and hexadecimal functions. It takes the digits of the base as a parameter.
+- **A fixed buffer, no `malloc`:** a 64-bit pointer, the longest value, takes 16 hexadecimal digits, so `buf[16]` holds any number and nothing needs freeing.
+- **Sign apart from the digits:** the sign goes to `prefix`, so `print` can put zeroes between the sign and the digits (`-0042`).
 
 ## Resources
 
 - `man 3 printf`, `man 3 stdarg`, `man 2 write`
-- The C standard (C99, section 7.19.6.1) for the exact rules of flags, width and precision
-- glibc's `printf`, used as the reference to compare outputs and return values
+- The C standard (C99, section 7.19.6.1) for the rules of flags, width and precision
+- glibc's `printf`, my reference for outputs and return values
 
-AI was used:
+I used AI:
 
-- For testing: comparing the output and return value of `ft_printf` with `printf` on all conversions, flags and edge cases, and checking the behaviour of invalid formats against glibc.
+- For testing: comparing the output and return value of `ft_printf` with `printf` on all conversions, flags and edge cases, and checking invalid formats against glibc.
 - To check the project against the subject and the Norm before submission.
 - To draft this README.
