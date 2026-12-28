@@ -14,7 +14,15 @@ SRCS		= ft_printf.c \
 			  ft_numbers.c \
 			  ft_utils.c
 
-BONUS_SRCS	= $(SRCS:.c=_bonus.c)
+BONUS_SRCS	= ft_printf_bonus.c \
+			  ft_parse_bonus.c \
+			  ft_extract_bonus.c \
+			  ft_extract_num_bonus.c \
+			  ft_format_bonus.c \
+			  ft_print_bonus.c \
+			  ft_write_bonus.c \
+			  ft_numbers_bonus.c \
+			  ft_utils_bonus.c
 
 OBJS		= $(SRCS:.c=.o)
 BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
